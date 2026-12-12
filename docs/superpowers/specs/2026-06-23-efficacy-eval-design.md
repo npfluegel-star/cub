@@ -3,7 +3,7 @@
 ## Problem
 The verifier has machinery but **no measured efficacy**: nothing says "of N deliberately-wrong artifacts, the loop
 caught M." And the independence weights (falsify/opposite-assumptions=0.5, machine methods=1.0) are **invented
-constants**, exactly what [[feedback-ground-in-data-not-invented-indexes]] warns against. This phase MEASURES the
+constants**, exactly what the ground-in-data principle warns against. This phase MEASURES the
 loop's catch rate against a seeded-error corpus and **replaces the invented weights with measured marginal
 detection rates** — every weight becomes a directly-observed quantity, or is labeled `provisional` until enough
 data exists.

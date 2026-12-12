@@ -2,7 +2,7 @@
 
 ## Problem
 The measurement layer now reports point estimates (catch-rate 0.75, weight 0.25) computed from small samples. Per
-[[feedback-ground-in-data-not-invented-indexes]], a measured number must not be *oversold* either: a 0.75 from
+the ground-in-data principle, a measured number must not be *oversold* either: a 0.75 from
 n=4 is nearly meaningless. And the signals are scattered across `trust-status` / `metrics` / `verification-eval-
 report` / `finetune-readiness` with no single human-readable verdict. This mini-phase adds (1) honest uncertainty
 on every measured rate, (2) a consolidated readout, (3) a measured method-diversity check, (4) an end-to-end proof

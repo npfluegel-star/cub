@@ -1,10 +1,10 @@
 # Reward-Data Export — Design (Phase C)
 
 ## Problem
-`finetune-readiness` only *reports* readiness; the reward-model data program from [[cub-direction-2026-06-19]]
+`finetune-readiness` only *reports* readiness; the reward-model data program from the June 2026 direction review
 that turns the verified tiers into training signal doesn't exist. We need to export the labeled tuples — with
 their provenance tier and independence signals — as training data, **without inventing a composite reward
-scalar** ([[feedback-ground-in-data-not-invented-indexes]]). Downstream training chooses how to weight; the export
+scalar** (ground claims in measured data, not invented indexes). Downstream training chooses how to weight; the export
 ships the raw, measured signals.
 
 ## Mechanism (reuse: dataset_examples + independence_stats + weights_source + finetune-readiness)

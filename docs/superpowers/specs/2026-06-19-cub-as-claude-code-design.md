@@ -3,7 +3,7 @@
 ## Context
 C-U-B's execution foundation — a standalone `overseer` program driving the **Claude Agent SDK** on the
 user's **subscription OAuth token** — violates Anthropic's consumer terms (OAuth is for Claude Code /
-claude.ai, not the Agent SDK; see [[overseer-tos-foundation]] / `~/.claude/plans/i-have-been-noticing-federated-hennessy.md`).
+claude.ai, not the Agent SDK; runs stay in-session only).
 The sanctioned, flat-subscription, no-API-key path is to stop being a standalone program and **re-platform
 CUB as a Claude Code plugin**: the Claude Code *session* becomes the orchestrator, **subagents** are the
 worker/reviewer, and the existing deterministic Python is reused as **Bash-callable tools that make no
