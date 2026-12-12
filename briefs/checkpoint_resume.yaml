@@ -1,0 +1,19 @@
+goal: >
+  Build a small Python module named `checkpointlib` that provides durable, resumable checkpoint
+  storage and is importable from the repository root (e.g. a `checkpointlib.py` file or a
+  `checkpointlib/` package at the root — NO installation step required). Expose a
+  `CheckpointStore(db_path)` class with `save(job_id, step, state)` and `load(job_id)`. `load`
+  returns an object with `.step` (int) and `.state` (dict), or None if the job is unknown. State
+  must survive the process exiting (persist to disk, e.g. via sqlite or a JSON file). Saving the
+  same job/step twice must be idempotent. Make the provided acceptance test pass.
+check_command: python3 briefs/acceptance/test_checkpoint_resume.py
+target_dir: PLACEHOLDER_SET_AT_RUN_TIME
+acceptance_criteria:
+  - "Running `python3 briefs/acceptance/test_checkpoint_resume.py` from the repo root prints ACCEPTANCE PASS and exits 0."
+  - "`import checkpointlib` works from the repo root with no install step."
+  - "State persists across separate CheckpointStore instances pointing at the same db_path."
+constraints:
+  - "Do NOT modify briefs/acceptance/test_checkpoint_resume.py."
+  - "Standard library only — no third-party dependencies, no pip install, no pytest."
+  - "checkpointlib must be importable from the repo root directly (no packaging/setup needed)."
+max_iterations: 3

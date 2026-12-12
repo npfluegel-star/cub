@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Review Queue</h1>
+
+<h2>Reviewable Iterations</h2>
+<table border="1" cellpadding="4">
+  <thead>
+    <tr>
+      <th>Job ID</th>
+      <th>Iteration</th>
+      <th>Verdict</th>
+      <th>Confidence</th>
+      <th>Feedback</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for it in reviewable %}
+    <tr>
+      <td>{{ it.job_id }}</td>
+      <td>{{ it.n }}</td>
+      <td>{{ it.verdict }}</td>
+      <td>{{ it.confidence }}</td>
+      <td>
+        <form method="post" action="/review/feedback">
+          <input type="hidden" name="job_id" value="{{ it.job_id }}">
+          <input type="hidden" name="n" value="{{ it.n }}">
+          <select name="verdict">
+            <option value="pass">pass</option>
+            <option value="fail">fail</option>
+          </select>
+          <input type="text" name="note" placeholder="note">
+          <button type="submit">Submit</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No reviewable iterations.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>Surfaced Probes</h2>
+<table border="1" cellpadding="4">
+  <thead>
+    <tr>
+      <th>Probe ID</th>
+      <th>Principle</th>
+      <th>Scenario</th>
+      <th>Intended Verdict</th>
+      <th>Reviewer Verdict</th>
+      <th>Grade</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in probes %}
+    <tr>
+      <td>{{ p.id }}</td>
+      <td>{{ p.principle_id }}</td>
+      <td>{{ p.scenario }}</td>
+      <td>{{ p.intended_verdict }}</td>
+      <td>{{ p.reviewer_verdict }}</td>
+      <td>
+        <form method="post" action="/review/grade">
+          <input type="hidden" name="probe_id" value="{{ p.id }}">
+          <select name="verdict">
+            <option value="pass">pass</option>
+            <option value="fail">fail</option>
+          </select>
+          <button type="submit">Grade</button>
+        </form>
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6">No surfaced probes.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

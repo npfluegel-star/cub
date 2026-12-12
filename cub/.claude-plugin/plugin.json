@@ -1,0 +1,38 @@
+{
+  "name": "cub",
+  "version": "0.1.0",
+  "description": "CUB (Claude-Understands-Briefs) \u2014 autonomous coding loop with worker/reviewer subagents driven by a YAML brief",
+  "agents": [
+    "./agents/cub-worker.md",
+    "./agents/cub-reviewer.md",
+    "./agents/cub-critic.md",
+    "./agents/cub-research-analyst.md",
+    "./agents/cub-writer.md",
+    "./agents/cub-iteration-agent.md"
+  ],
+  "commands": [
+    "./commands/cub-run.md",
+    "./commands/cub-intake.md",
+    "./commands/cub-review.md",
+    "./commands/cub-learn.md",
+    "./commands/cub-status.md",
+    "./commands/cub-dashboard.md",
+    "./commands/cub-resume.md",
+    "./commands/cub-do.md",
+    "./commands/cub-metrics.md",
+    "./commands/cub-crosscheck.md",
+    "./commands/cub-improve.md",
+    "./commands/cub-portfolio.md",
+    "./commands/cub-remember.md",
+    "./commands/cub-briefing.md",
+    "./commands/cub-research-framer.md",
+    "./commands/cub-program.md",
+    "./commands/cub-build-framer.md",
+    "./commands/cub-setup.md",
+    "./commands/cub-cowork-framer.md",
+    "./commands/cub-eval.md",
+    "./commands/cub-optimize.md",
+    "./commands/cub-selfplay.md",
+    "./commands/cub-goal.md"
+  ]
+}

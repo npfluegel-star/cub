@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Job Board</h1>
+<table border="1" cellpadding="4">
+  <thead>
+    <tr>
+      <th>Job ID</th>
+      <th>Goal</th>
+      <th>Status</th>
+      <th>Iteration</th>
+      <th>Needs Attention</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for job in jobs %}
+    <tr>
+      <td><a href="/jobs/{{ job.job_id }}">{{ job.job_id }}</a></td>
+      <td>{{ job.goal }}</td>
+      <td>{{ job.status }}</td>
+      <td>{{ job.iteration_n }}</td>
+      <td>{{ job.needs_attention }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No jobs.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

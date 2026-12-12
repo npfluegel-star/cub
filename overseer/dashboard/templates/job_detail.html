@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Job: {{ job.job_id }}</h1>
+<p><strong>Goal:</strong> {{ job.goal }}</p>
+<p><strong>Status:</strong> {{ job.status }}</p>
+<p><strong>Branch:</strong> {{ job.branch }}</p>
+
+<h2>Iterations</h2>
+{% for it in iterations %}
+<div>
+  <h3>Iteration {{ it.n }}</h3>
+  <p><strong>Verdict:</strong> {{ it.verdict }}</p>
+  <p><strong>Confidence:</strong> {{ it.confidence }}</p>
+  <p><strong>Detail:</strong> {{ it.verdict_detail }}</p>
+  {% if it.diff %}
+  <pre>{{ it.diff }}</pre>
+  {% endif %}
+</div>
+{% else %}
+<p>No iterations yet.</p>
+{% endfor %}
+{% endblock %}

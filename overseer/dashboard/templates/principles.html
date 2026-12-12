@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Principles</h1>
+
+<h2>Calibrated</h2>
+<ul>
+  {% for p in summary.calibrated %}
+  <li><strong>{{ p.id }}</strong>: {{ p.text }} ({{ p.domain }})</li>
+  {% else %}
+  <li>None yet.</li>
+  {% endfor %}
+</ul>
+
+<h2>Shaky (needs more probes)</h2>
+<ul>
+  {% for p in summary.shaky %}
+  <li><strong>{{ p.id }}</strong>: {{ p.text }} ({{ p.domain }}) — streak: {{ p.clean_streak }}</li>
+  {% else %}
+  <li>None.</li>
+  {% endfor %}
+</ul>
+
+<h2>Stats</h2>
+<table border="1" cellpadding="4">
+  <thead>
+    <tr>
+      <th>Principle ID</th>
+      <th>Total Probes</th>
+      <th>Surfaced</th>
+      <th>Clean</th>
+      <th>Calibrated</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for row in stats %}
+    <tr>
+      <td>{{ row.principle_id }}</td>
+      <td>{{ row.total }}</td>
+      <td>{{ row.surfaced }}</td>
+      <td>{{ row.clean }}</td>
+      <td>{{ row.calibrated }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="5">No stats yet.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,18 @@
+{
+  "name": "cub",
+  "description": "C-U-B local marketplace — the cub autonomous-stability plugin for Claude Code and Claude Cowork",
+  "owner": {
+    "name": "npfluegel"
+  },
+  "plugins": [
+    {
+      "name": "cub",
+      "description": "C-U-B: autonomous task completion + stability layer for Claude Code and Claude Cowork — orchestrator loop, convergence reviewer (knows when done), notes intake, Reviewer Intelligence, compaction/session-state survival, and stall detection. Works in Claude Code (terminal) and Claude Cowork (desktop knowledge-work). Drive it with /cub-do, /cub-run, /cub-intake, /cub-review, /cub-learn, /cub-status, /cub-dashboard, /cub-resume. Run `/cub-setup` once to install the cub CLI.",
+      "version": "0.1.0",
+      "source": "./cub",
+      "author": {
+        "name": "npfluegel"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+goal: >
+  Create a Python module file named add.py at the repository root containing a function
+  add(a, b) that returns a + b.
+check_command: python3 -c "from add import add; assert add(2, 3) == 5; print('CHECK PASS')"
+target_dir: /tmp/cub-warmup
+acceptance_criteria:
+  - "add.py exists at the repo root and defines add(a, b) returning the sum of its arguments."
+constraints:
+  - "Keep it minimal: a single small file, standard library only. Do not add packaging or tests."
+max_iterations: 3

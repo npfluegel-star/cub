@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block body %}
+<h1>Inbox</h1>
+
+<h2>Needs You {% if needs_you_count > 0 %}({{ needs_you_count }}){% endif %}</h2>
+{% if needs_you %}
+<table border="1" cellpadding="4">
+  <thead>
+    <tr>
+      <th>Kind</th>
+      <th>Summary</th>
+      <th>Count</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in needs_you %}
+    <tr>
+      <td>{{ item.kind }}</td>
+      <td>{{ item.summary }}</td>
+      <td>{{ item.count }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Nothing needs your attention right now.</p>
+{% endif %}
+
+<h2>Could Do Next {% if could_do_count > 0 %}({{ could_do_count }}){% endif %}</h2>
+{% if could_do_next %}
+<table border="1" cellpadding="4">
+  <thead>
+    <tr>
+      <th>Kind</th>
+      <th>Summary</th>
+      <th>Count</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in could_do_next %}
+    <tr>
+      <td>{{ item.kind }}</td>
+      <td>{{ item.summary }}</td>
+      <td>{{ item.count }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No suggested actions.</p>
+{% endif %}
+
+<h2>Research Programs {% if programs %}({{ programs|length }}){% endif %}</h2>
+{% if programs %}
+<table border="1" cellpadding="4">
+  <thead>
+    <tr>
+      <th>Program</th>
+      <th>Question / Field</th>
+      <th>Spent / Budget</th>
+      <th>Open Qs</th>
+      <th>Findings</th>
+      <th>Running</th>
+      <th>Paused</th>
+      <th>Needs Review</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for p in programs %}
+    <tr>
+      <td>{{ p.program_id }}</td>
+      <td>{{ p.question }}</td>
+      <td>{{ p.spent_subquestions }}/{% if p.budget_max_subquestions is not none %}{{ p.budget_max_subquestions }}{% else %}∞{% endif %}</td>
+      <td>{{ p.open_questions_count }}</td>
+      <td>{{ p.findings_count }}</td>
+      <td>{{ p.jobs_running }}</td>
+      <td>{{ p.jobs_paused_awaiting_data }}</td>
+      <td>{% if p.needs_review %}<strong>YES</strong>{% else %}no{% endif %}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No active research programs.</p>
+{% endif %}
+
+<h2>Health</h2>
+<table border="1" cellpadding="4">
+  <tbody>
+    <tr>
+      <td>agreement</td>
+      <td>{% if health.agreement is not none %}{{ "%.4f"|format(health.agreement) }}{% else %}n/a{% endif %}</td>
+    </tr>
+    <tr>
+      <td>audit_rate</td>
+      <td>{{ "%.4f"|format(health.audit_rate) }}</td>
+    </tr>
+    <tr>
+      <td>critic_value_rate</td>
+      <td>{% if health.critic_value_rate is not none %}{{ "%.4f"|format(health.critic_value_rate) }}{% else %}n/a{% endif %}</td>
+    </tr>
+    <tr>
+      <td>memory_count</td>
+      <td>{{ health.memory_count }}</td>
+    </tr>
+    <tr>
+      <td>trend</td>
+      <td>{{ health.trend }}</td>
+    </tr>
+  </tbody>
+</table>
+{% endblock %}

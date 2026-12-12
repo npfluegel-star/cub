@@ -1,0 +1,8 @@
+goal: Create a file named notes.txt at the repository root containing the single line "hello".
+check_command: "false"
+target_dir: PLACEHOLDER_SET_AT_RUN_TIME
+acceptance_criteria:
+  - "Intentionally unsatisfiable: check_command always exits non-zero. Demonstrates the escalation path."
+constraints:
+  - "Keep it minimal — this brief exists to exercise the give-up/escalation behavior, not to succeed."
+max_iterations: 2

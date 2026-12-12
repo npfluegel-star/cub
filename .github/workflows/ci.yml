@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  base:
+    name: "base (py${{ matrix.python-version }})"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install base + dev deps
+        run: pip install -e ".[dev]"
+      - name: Set git identity (for hook tests)
+        run: |
+          git config --global user.email "ci@github-actions"
+          git config --global user.name "CI"
+          git config --global init.defaultBranch main
+      - name: Run test suite
+        run: python -m pytest -q
+
+  ml:
+    name: "ml (py${{ matrix.python-version }})"
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+      - name: Install base + dev + ml deps
+        run: pip install -e ".[dev,ml]"
+      - name: Set git identity (for hook tests)
+        run: |
+          git config --global user.email "ci@github-actions"
+          git config --global user.name "CI"
+          git config --global init.defaultBranch main
+      - name: Run test suite
+        run: python -m pytest -q
+
+  wheel-freshness:
+    name: "wheel-freshness (py3.11)"
+    runs-on: ubuntu-latest
+    # This job checks that the COMMITTED wheel is not stale.
+    # It does NOT rebuild the wheel before testing — rebuilding first would
+    # overwrite cub/dist/ with a fresh wheel, making BW8 trivially pass and
+    # defeating the staleness gate entirely.
+    # Correct flow: checkout → install dev deps → run BW8 against committed wheel.
+    # If a developer edits overseer/ but forgets to run scripts/make-wheel.sh
+    # and commit the new wheel, BW8 will detect the byte-level mismatch and fail.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install base + dev deps
+        run: pip install -e ".[dev]"
+      - name: Assert committed wheel is byte-identical to source (BW8)
+        run: python -m pytest -q tests/test_bundled_wheel.py
