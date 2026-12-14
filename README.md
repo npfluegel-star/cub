@@ -2,6 +2,12 @@
 
 [![CI](https://github.com/npfluegel-star/cub/actions/workflows/ci.yml/badge.svg)](https://github.com/npfluegel-star/cub/actions/workflows/ci.yml)
 
+**In plain terms.** CUB lets one person run long, multi-step projects with AI without taking the AI's word for it. Every piece of work goes to a separate reviewer that checks it against agreed acceptance criteria, a second checker tries to prove it wrong, and anything still in doubt comes back to a human. Every step is saved, so an interrupted run picks up where it stopped. I used it to build and verify several of the projects on this profile.
+
+The hard part of putting AI to work isn't getting output; it's knowing the output is right. CUB treats that as the main job.
+
+---
+
 CUB is an autonomous coding and knowledge-work loop packaged as a **Claude Code plugin**. It drives a
 worker→reviewer subagent cycle against briefs until acceptance criteria pass or the job escalates for
 human review, persisting every iteration to a durable store so a killed run can resume without loss.
