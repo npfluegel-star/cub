@@ -1,4 +1,4 @@
-# CUB — Claude-Understands-Briefs (Claude Code Plugin)
+# CUB — Claude's Ultimate Babysitter (Claude Code Plugin)
 
 CUB is an autonomous coding loop packaged as a Claude Code plugin. It drives a worker→reviewer subagent cycle against YAML briefs until acceptance criteria pass or the job escalates for human review.
 

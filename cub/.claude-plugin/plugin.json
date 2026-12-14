@@ -1,7 +1,7 @@
 {
   "name": "cub",
   "version": "0.1.0",
-  "description": "CUB (Claude-Understands-Briefs) \u2014 autonomous coding loop with worker/reviewer subagents driven by a YAML brief",
+  "description": "CUB (Claude's Ultimate Babysitter) \u2014 autonomous coding loop with worker/reviewer subagents driven by a YAML brief",
   "agents": [
     "./agents/cub-worker.md",
     "./agents/cub-reviewer.md",

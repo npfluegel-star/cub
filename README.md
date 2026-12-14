@@ -1,4 +1,4 @@
-# CUB — Claude-Understands-Briefs
+# CUB — Claude's Ultimate Babysitter
 
 [![CI](https://github.com/npfluegel-star/cub/actions/workflows/ci.yml/badge.svg)](https://github.com/npfluegel-star/cub/actions/workflows/ci.yml)
 
